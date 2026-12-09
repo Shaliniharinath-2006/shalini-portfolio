@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Editorial Palette */
+  --color-navy-deep: #080D25;
+  --color-navy-midnight: #101A38;
+  --color-royal: #315DAD;
+  --color-blue-light: #DCEBFA;
+  --color-blue-ice: #EEF5FC;
+  --color-ivory: #F7F4ED;
+  --color-cream: #F1EBDD;
+  --color-ink: #17213B;
+  --color-ink-muted: #69758A;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #080D25;
+    color: #F7F4ED;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  /* Accessible focus ring */
+  :focus-visible {
+    outline: 2px solid #315DAD;
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle horizontal scrollbar hiding for curated gallery */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth gentle float animation for skill bubbles */
+@keyframes bubbleFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes bubbleFloatAlt {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(6px, -8px, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: bubbleFloatSlow 6.5s ease-in-out infinite;
+}
+
+.animate-float-alt {
+  animation: bubbleFloatAlt 7.8s ease-in-out infinite;
+}
+
+/* Editorial subtle waveform bars for LinguaGuard */
+@keyframes wavePulse {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-wave-bar {
+  transform-origin: center;
+  animation: wavePulse 1.5s ease-in-out infinite;
+}
+
+/* Editorial horizontal marquee divider */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-alt,
+  .animate-wave-bar,
+  .animate-marquee {
+    animation: none !important;
+  }
+}
